@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python scripts/build_tiny_squad_rag.py)",
+      "Bash(cp /Users/samueldeweerd/Documents/tiny_rag/tiny_squad_rag/eval_questions.json /tmp/eval_before.json)",
+      "Read(//tmp/**)"
+    ],
+    "additionalDirectories": [
+      "/Users/samueldeweerd/Documents/tiny_rag"
+    ]
+  }
+}
