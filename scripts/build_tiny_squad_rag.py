@@ -4,18 +4,18 @@ Build a tiny local RAG eval dataset from HuggingFace SQuAD using streaming.
 
 Outputs:
   tiny_squad_rag/docs/  -- 50 unique SQuAD context .txt files
-  tiny_squad_rag/eval_questions.json -- 10 validation QA pairs referencing those docs
+  tiny_squad_rag/eval_questions.csv -- 10 validation QA pairs referencing those docs
 """
 
+import csv
 import hashlib
-import json
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(__file__).parent.parent
 DOCS_DIR = ROOT / "tiny_squad_rag" / "docs"
-EVAL_PATH = ROOT / "tiny_squad_rag" / "eval_questions.json"
+EVAL_PATH = ROOT / "tiny_squad_rag" / "eval_questions.csv"
 
 NUM_DOCS = 50
 NUM_QUESTIONS = 10
@@ -105,14 +105,15 @@ def main() -> None:
         eval_rows.append({
             "id": f"sq_{idx:03d}",
             "question": qdata["question"],
-            "expected_answers": qdata["expected_answers"],
+            # pipe-separated so the cell stays readable without nested quoting
+            "expected_answers": "|".join(qdata["expected_answers"]),
             "gold_doc_id": qdata["doc_stem"],
         })
 
-    EVAL_PATH.write_text(
-        json.dumps(eval_rows, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    with EVAL_PATH.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=["id", "question", "expected_answers", "gold_doc_id"])
+        writer.writeheader()
+        writer.writerows(eval_rows)
     print(f"Wrote {len(eval_rows)} eval questions → {EVAL_PATH.relative_to(ROOT)}")
 
     # Summary

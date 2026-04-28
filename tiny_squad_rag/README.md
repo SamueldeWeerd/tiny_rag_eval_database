@@ -9,7 +9,7 @@ The dataset is streamed — no full download required.
 ```
 tiny_squad_rag/
   docs/               50 unique SQuAD context passages (.txt, UTF-8)
-  eval_questions.json 10 QA pairs whose gold context is in docs/
+  eval_questions.csv  10 QA pairs whose gold context is in docs/
   README.md           this file
 ```
 
@@ -20,16 +20,16 @@ tiny_squad_rag/
 Each file is named `{index}_{title_slug}_{sha1_prefix}.txt` and contains a
 single raw SQuAD context paragraph.
 
-### eval_questions.json
+### eval_questions.csv
 
-Array of objects:
+UTF-8 CSV with a header row:
 
-| Field              | Type       | Description                                      |
-|--------------------|------------|--------------------------------------------------|
-| `id`               | `string`   | Stable identifier (`sq_000` … `sq_009`)          |
-| `question`         | `string`   | SQuAD question                                   |
-| `expected_answers` | `string[]` | One or more acceptable answer strings            |
-| `gold_doc_id`      | `string`   | Stem of the matching file in `docs/`             |
+| Column             | Description                                                        |
+|--------------------|--------------------------------------------------------------------|
+| `id`               | Stable identifier (`sq_000` … `sq_009`)                            |
+| `question`         | SQuAD question                                                     |
+| `expected_answers` | Pipe-separated (`\|`) list of acceptable answer strings            |
+| `gold_doc_id`      | Stem of the matching file in `docs/`                               |
 
 ## Regenerating
 
